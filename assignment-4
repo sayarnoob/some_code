@@ -1,0 +1,143 @@
+
+CONSTRUCTOR OVERLOADING
+class Student {
+    String name;
+    int age;
+
+    // 1st Constructor  (no parameters)
+    Student() {
+        name = "Abrar";
+        age = 0;
+    }
+
+    // 2nd Constructor  (only one parameter)
+    Student(String n) {
+        name = n;
+        age = 18;
+    }
+
+    // 3rd Constructor  (two parameter)
+    Student(String n, int a) {
+        name = n;
+        age = a;
+    }
+
+    void display() {
+        System.out.println("\n-> Name: " + name + "|" + " Age- " + age+ "\n");
+    }
+}
+
+public class ConstructorOverloading {
+    public static void main(String[] args) {
+
+        Student s1 = new Student();              // calling the 1st constructor
+        Student s2 = new Student("Abid");       // calling the 2nd constructor
+        Student s3 = new Student("Umar", 20);   // calling the 3rd constructor
+
+        s1.display();
+        s2.display();
+        s3.display();
+    }
+}
+METHOD OVERRIDING
+class Bank {
+    void InterestRate() {
+        System.out.println("List of Bank Interest Rates");
+    }
+}
+
+class SBI extends Bank {
+    void InterestRate() {
+        System.out.println("\nSBI's interest rate is 6% .");
+    }
+}
+
+class HDFC extends Bank {
+    void InterestRate() {
+        System.out.println("\nHDFC interest rate is 7% .\n");
+    }
+}
+
+public class MethodOverriding {
+    public static void main(String[] args) {
+
+        SBI s1 = new SBI();
+        HDFC h1 = new HDFC();
+
+        s1.InterestRate();
+        h1.InterestRate();
+    }
+}
+
+METHOD OVEDRLOADING
+class Calculator {
+
+    // Method to add two integers
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    // Overloaded method to add three integers
+    int add(int a, int b, int c) {
+        return a + b + c;
+    }
+
+    // Overloaded method to add two double values
+    double add(double a, double b) {
+        return a + b;
+    }
+}
+
+public class MethodOverLoading {
+    public static void main(String[] args) {
+
+        Calculator calc = new Calculator();
+
+        System.out.println("Sum of two integers: " + calc.add(5, 10));
+        System.out.println("Sum of three integers: " + calc.add(5, 10, 15));
+        System.out.println("Sum of two double numbers: " + calc.add(5.5, 2.3));
+    }
+}
+
+FINDING AREA USING METHOD OVERLOADING
+import java.util.Scanner;
+
+class AreaCalculator {
+
+    // Area of a Circle
+    double area(double radius) {
+        return 3.14 * radius * radius;
+    }
+
+    // Area of a Rectangle
+    int area(int length, int width) {
+        return length * width;
+    }
+
+    // Area of a Triangle
+    double area(double base, double height) {
+        return 0.5 * base * height;
+    }
+
+    public static void main(String[] args) {
+        AreaCalculator obj = new AreaCalculator();
+        Scanner sc = new Scanner(System.in);
+
+        // Circle
+        System.out.print("\nEnter the radius of circle: ");
+        double r = sc.nextDouble();
+        System.out.println("\nArea of Circle = " + obj.area(r));
+
+        // Rectangle
+        System.out.print("\nEnter length and width of rectangle: ");
+        int l = sc.nextInt();
+        int w = sc.nextInt();
+        System.out.println("\nArea of Rectangle = " + obj.area(l, w));
+
+        // Triangle
+        System.out.print("\nEnter base and height of triangle: ");
+        double b = sc.nextDouble();
+        double h = sc.nextDouble();
+        System.out.println("\nArea of Triangle = " + obj.area(b, h)+"\n");
+    }
+}
